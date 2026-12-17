@@ -1,3 +1,9 @@
+# v1.0.2
+## 12/17/2026
+
+1. [](#improved)
+    * The article column is 50rem wide instead of 42rem, so tables and logs such as a museum diary fit without sideways scrolling and the blog reads less narrow
+
 # v1.0.1
 ## 10/30/2026
 

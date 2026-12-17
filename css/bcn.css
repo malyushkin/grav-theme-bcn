@@ -48,7 +48,7 @@
   --bcn-accent-strong: var(--bcn-brand-600);
 
   /* Layout */
-  --bcn-max-width: 42rem;
+  --bcn-max-width: 50rem;
   --bcn-container: 75rem;
   --bcn-header-height: 72px;
   --bcn-header-height-scrolled: 60px;
@@ -60,11 +60,12 @@
   --bcn-radius-pill: 9999px;
   --bcn-transition: 150ms cubic-bezier(0.23, 1, 0.32, 1);
 
-  /* Editorial type scale. Reading sizes are set for a 42rem measure, so
+  /* Editorial type scale. Reading sizes are set for a 50rem measure, so
      they run larger than a full-width layout would take: body copy is
-     17px against Pico's 16px root. At this size the 42rem measure runs
-     close to 80 characters — the long end of comfortable, so narrowing
-     --bcn-max-width is the lever if it ever reads too wide. */
+     17px against Pico's 16px root. At this size the 50rem measure runs
+     about 95 characters, past the classic range, so tables and logs fit
+     the column; narrowing --bcn-max-width is the lever if prose reads
+     too wide. */
   --bcn-text-title:   clamp(2rem, 1.35rem + 2.2vw, 2.75rem);
   --bcn-text-h2:      clamp(1.625rem, 1.45rem + 0.7vw, 2rem);
   --bcn-text-h3:      1.375rem;
