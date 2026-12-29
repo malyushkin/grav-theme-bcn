@@ -49,6 +49,7 @@
 
   /* Layout */
   --bcn-max-width: 50rem;
+  --bcn-text-width: 42.5rem;
   --bcn-container: 75rem;
   --bcn-header-height: 72px;
   --bcn-header-height-scrolled: 60px;
@@ -60,12 +61,9 @@
   --bcn-radius-pill: 9999px;
   --bcn-transition: 150ms cubic-bezier(0.23, 1, 0.32, 1);
 
-  /* Editorial type scale. Reading sizes are set for a 50rem measure, so
-     they run larger than a full-width layout would take: body copy is
-     17px against Pico's 16px root. At this size the 50rem measure runs
-     about 95 characters, past the classic range, so tables and logs fit
-     the column; narrowing --bcn-max-width is the lever if prose reads
-     too wide. */
+  /* Editorial type scale. Body copy is 17px against Pico's 16px root. In a
+     post the text stops at --bcn-text-width, about 70 characters, and only
+     tables use the rest of --bcn-max-width. */
   --bcn-text-title:   clamp(2rem, 1.35rem + 2.2vw, 2.75rem);
   --bcn-text-h2:      clamp(1.625rem, 1.45rem + 0.7vw, 2rem);
   --bcn-text-h3:      1.375rem;
@@ -521,9 +519,25 @@ html:not([data-theme-mode]) .header-menu-toggle .theme-icon-auto { display: bloc
   border-radius: 0;
 }
 
+.post--prose > *,
+.post--prose .post-content > * { max-width: var(--bcn-text-width); }
+.post--prose > .post-content,
+.post--prose > .post-nav,
+.post--prose .post-content > table { max-width: 100%; }
+
+.bcn-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .blog-list-item {
   margin: 0;
-  padding: 1.75rem 0;
+  padding: 1.5rem 0;
   background: none;
   box-shadow: none;
   border-radius: 0;
@@ -531,17 +545,16 @@ html:not([data-theme-mode]) .header-menu-toggle .theme-icon-auto { display: bloc
 }
 .blog-list-item:first-of-type { padding-top: 0; }
 .blog-list-item:last-of-type { border-bottom: 0; padding-bottom: 0; }
-.blog-list > h1 { margin: 0 0 3rem; }
-.blog-list-item--thumb { display: flex; gap: 1.25rem; align-items: flex-start; }
-.blog-list-text { flex: 1; min-width: 0; }
+.blog-list-item--thumb { display: flex; gap: 1.5rem; align-items: flex-start; }
+.blog-list-text { flex: 1; min-width: 0; max-width: var(--bcn-text-width); }
 .blog-list-thumb-link { flex: none; line-height: 0; }
 .blog-list-thumb {
-  width: 96px;
-  height: 64px;
+  width: 152px;
+  height: 101px;
   object-fit: cover;
-  border-radius: 6px;
+  border-radius: var(--bcn-radius);
 }
-.blog-list-title { margin: 0.375rem 0 0.5rem; font-size: var(--bcn-text-h3); text-wrap: balance; }
+.blog-list-title { margin: 0.25rem 0 0.375rem; font-size: var(--bcn-text-h3); text-wrap: balance; }
 .bcn-nowrap { white-space: nowrap; }
 .blog-list-excerpt {
   margin: 0;
@@ -550,6 +563,28 @@ html:not([data-theme-mode]) .header-menu-toggle .theme-icon-auto { display: bloc
   color: var(--bcn-muted-fg);
   text-wrap: pretty;
 }
+.blog-list-note { margin-top: 0.25rem; font-size: var(--bcn-text-body); line-height: 1.6; text-wrap: pretty; }
+.blog-list-note > :last-child { margin-bottom: 0; }
+.blog-list-note:empty { display: none; }
+.blog-list-meta a { color: inherit; }
+.blog-list-meta a:hover { color: var(--bcn-link); }
+.blog-list-item--thumb .blog-list-text { max-width: none; }
+.note-date { margin: 1.5rem 0 0; }
+
+.post-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--bcn-border);
+}
+.post-nav-link { color: var(--bcn-fg); }
+.post-nav-link:hover { color: var(--bcn-link); text-decoration: none; }
+.post-nav-link--later { grid-column: 2; text-align: right; }
+.post-nav-label { display: block; color: var(--bcn-muted-fg); font-size: 0.875rem; }
+.post-nav-title { font-weight: 600; line-height: 1.35; text-wrap: balance; }
+
 /* Post titles read as headings, not links: the hover state is what marks
    them clickable, so the list does not turn into a wall of accent color. */
 .blog-list-title a { color: var(--bcn-fg); }
@@ -557,7 +592,7 @@ html:not([data-theme-mode]) .header-menu-toggle .theme-icon-auto { display: bloc
 .blog-list-meta { display: flex; align-items: center; gap: 0.5rem; color: var(--bcn-muted-fg); font-size: 0.875rem; }
 @media (max-width: 40rem) {
   .blog-list-item--thumb { gap: 1rem; }
-  .blog-list-thumb { width: 72px; height: 48px; }
+  .blog-list-thumb { width: 104px; height: 69px; }
 }
 .lang-badge {
   display: inline-block;

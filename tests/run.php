@@ -1,0 +1,37 @@
+<?php
+// Runs inside any Grav 2 container, for example:
+// docker run --rm -v "$PWD":/theme -w /theme --entrypoint php <grav image> tests/run.php
+
+require '/var/www/html/vendor/autoload.php';
+require __DIR__ . '/../bcn.php';
+
+$theme = (new ReflectionClass(Grav\Theme\Bcn::class))->newInstanceWithoutConstructor();
+$failures = 0;
+
+function same(string $expected, string $actual, string $what): void
+{
+    global $failures;
+    if ($expected !== $actual) {
+        $failures++;
+        echo "FAIL $what\n  expected: $expected\n  actual:   $actual\n";
+    }
+}
+
+$now = strtotime('2026-12-29 12:00');
+$day = strtotime('2026-12-03 09:00');
+$old = strtotime('2025-05-09 09:00');
+same('December 3', $theme->date($day, 'en', $now), 'English date, this year');
+same('May 9, 2025', $theme->date($old, 'en', $now), 'English date, another year');
+same('3 декабря', $theme->date($day, 'ru', $now), 'Russian date, this year');
+same('9 мая 2025', $theme->date($old, 'ru', $now), 'Russian date, another year');
+same('December 3', $theme->date($day, 'de', $now), 'a language without its own form');
+
+same('<p>Two <a href="/x">words</a></p>', $theme->noteText('<p>Two <a href="/x">words</a></p>'), 'text stays as it is');
+same('<p>Text</p>', $theme->noteText("<p><img src=\"a.jpg\" alt=\"A > B\"></p>\n<p>Text</p>"), 'a photo in its own paragraph');
+same('<p>Text</p>', $theme->noteText('<p><img src="a.jpg" /> Text</p>'), 'a photo before the text');
+same('', $theme->noteText('<p><a href="a.jpg"><img src="a.jpg"></a></p>'), 'a linked photo alone');
+same('', $theme->noteText('<figure><img src="a.jpg"></figure>'), 'a figure alone');
+same("<p>One</p>\n<p>Two</p>", $theme->noteText("<p>One</p>\n<p><img src=\"a.jpg\"><img src=\"b.jpg\"></p><p>Two</p>"), 'two photos between paragraphs');
+
+echo $failures ? "$failures failed\n" : "OK\n";
+exit($failures ? 1 : 0);

@@ -1,7 +1,7 @@
 {% extends 'base.html.twig' %}
 
 {% block content %}
-<article class="post">
+<article class="post post--prose">
     {% include 'partials/post-header.html.twig' %}
     {% include 'partials/translation-note.html.twig' %}
     <div class="post-content">
@@ -9,5 +9,6 @@
     </div>
     {% include 'partials/ai-notice.html.twig' %}
     {% include 'partials/author-bio.html.twig' %}
+    {% include 'partials/post-nav.html.twig' %}
 </article>
 {% endblock %}

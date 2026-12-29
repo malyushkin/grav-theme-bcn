@@ -1,12 +1,12 @@
 {% if page.collection.params and page.collection.params.pagination %}
 <div class="pagination">
     {% if page.collection.params.pagination.hasPrev() %}
-        <a href="{{ page.collection.params.pagination.prevUrl() }}">&larr; Newer</a>
+        <a href="{{ page.collection.params.pagination.prevUrl() }}">&larr; {{ 'THEME_BCN.BLOG.NEWER'|t }}</a>
     {% else %}
         <span></span>
     {% endif %}
     {% if page.collection.params.pagination.hasNext() %}
-        <a href="{{ page.collection.params.pagination.nextUrl() }}">Older &rarr;</a>
+        <a href="{{ page.collection.params.pagination.nextUrl() }}">{{ 'THEME_BCN.BLOG.OLDER'|t }} &rarr;</a>
     {% else %}
         <span></span>
     {% endif %}

@@ -22,6 +22,7 @@ palette, and a header with a real menu. Named after BCN, the airport its author 
 
 - `blog`: a list of the page's children
 - `item`: a post
+- `note`: a short post without a visible title, see [Notes](#notes)
 - `default`: a plain page
 - `error`: the 404 page
 
@@ -62,6 +63,24 @@ need it.
 The AI notice ships off: `ai_notice_enabled: 0` and an empty `ai_notice_authors`. Once both are set, a post whose
 `author` is one of those accounts gets a line at the end saying an AI assistant drafted it. The account picker comes
 from the `api` plugin's Admin 2 fields; on the classic admin, set the list in `user/config/themes/bcn.yaml`.
+
+## Notes
+
+A note is a short post: a few sentences, a photo, or both. Create the page file as `note.md` (`note.en.md` on a
+multilingual site) next to your posts, or pick the Note template in the admin.
+
+```markdown
+---
+title: Pickleball in Central Park
+date: 27-12-2026
+---
+![The courts](courts.jpg)
+
+In Central Park I stumbled on pickleball courts.
+```
+
+The blog list prints the whole text and the first photo. The title shows only in the browser tab and in the admin,
+and screen readers announce it on the note's own page.
 
 ## Post authors
 

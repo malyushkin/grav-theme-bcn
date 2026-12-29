@@ -31,6 +31,11 @@ en:
     AUTHOR_CONTRIBUTION: 'In this post:'
     BLOG:
       ALL_POSTS: All posts
+      MORE_POSTS: More posts
+      NEWER: Newer
+      OLDER: Older
+      EARLIER: Earlier
+      LATER: Later
     POST_TYPE:
       PLAN: Plan
       REPORT: Report
@@ -62,6 +67,13 @@ ru:
     WARNING: Внимание
     CAUTION: Осторожно
   THEME_BCN:
+    BLOG:
+      ALL_POSTS: Все записи
+      MORE_POSTS: Другие записи
+      NEWER: Новее
+      OLDER: Старше
+      EARLIER: Раньше
+      LATER: Позже
     TRANSLATION:
       ORIGINAL_EN: Оригинал на английском
       ORIGINAL_RU: Оригинал на русском

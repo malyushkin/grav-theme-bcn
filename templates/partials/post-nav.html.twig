@@ -1,0 +1,11 @@
+{% set near = bcn_neighbours(page) %}
+{% if near.earlier or near.later %}
+<nav class="post-nav" aria-label="{{ 'THEME_BCN.BLOG.MORE_POSTS'|t }}">
+    {% for side, post in near if post %}
+    <a class="post-nav-link post-nav-link--{{ side }}" href="{{ post.url }}">
+        <span class="post-nav-label">{{ ('THEME_BCN.BLOG.' ~ side|upper)|t }}</span>
+        <span class="post-nav-title">{{ post.title|bcn_title }}</span>
+    </a>
+    {% endfor %}
+</nav>
+{% endif %}
