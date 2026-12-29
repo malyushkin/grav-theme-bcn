@@ -33,6 +33,7 @@ en:
       ALL_POSTS: All posts
       MORE_POSTS: More posts
       READ_ON: Read on
+      BACK_HOME: Back home
       NEWER: Newer
       OLDER: Older
       EARLIER: Earlier
@@ -68,10 +69,21 @@ ru:
     WARNING: Внимание
     CAUTION: Осторожно
   THEME_BCN:
+    AI_NOTICE: 'Этот пост написал ИИ-помощник. Перед публикацией его прочитал человек.'
+    MENU:
+      LABEL: Меню
+    LANG_SWITCH:
+      LABEL: Язык
+    THEME_TOGGLE:
+      LABEL: Тема
+      AUTO: Как в системе
+      LIGHT: Светлая
+      DARK: Тёмная
     BLOG:
       ALL_POSTS: Все записи
       MORE_POSTS: Другие записи
       READ_ON: Читать дальше
+      BACK_HOME: На главную
       NEWER: Новее
       OLDER: Старше
       EARLIER: Раньше

@@ -15,7 +15,7 @@ palette, and a header with a real menu. Named after BCN, the airport its author 
   `image` or else the first local image its body shows.
 - Titles never break inside a hyphenated word or a numeric range ("New-York", "24–29").
 - Multi-language aware: a post shown in a fallback language gets a badge in the list and a one-line note above the text.
-- Author byline and bio from Grav user accounts, and an optional notice on posts drafted by an AI agent account.
+- Author byline from Grav user accounts, with a closing block when the account has a bio or links, and an optional notice on posts drafted by an AI agent account.
 - No build step: plain Twig, CSS and one small JavaScript file. Blades CSS ships in `css/vendor/`.
 
 ## Supported page templates
@@ -85,8 +85,8 @@ and screen readers announce it on the note's own page.
 ## Post authors
 
 A post's `author` in the frontmatter is matched against a Grav user account. The byline shows the account's
-`fullname` and `title`, and the block at the end of the post adds its `bio`. Without an account, set the same values
-per page:
+`fullname` and `title`, and a block at the end of the post shows its `bio` and `links` when it has any. Without an
+account, set the same values per page:
 
 ```yaml
 author: jane
