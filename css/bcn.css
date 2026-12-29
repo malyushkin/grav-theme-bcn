@@ -31,12 +31,12 @@
   --bcn-slate-950: #020617;
 
   /* Semantic tokens (light defaults) */
-  --bcn-bg:            #FFFFFF;
-  --bcn-surface:       var(--bcn-slate-50);
-  --bcn-fg:            var(--bcn-slate-900);
-  --bcn-muted:         var(--bcn-slate-100);
-  --bcn-muted-fg:      var(--bcn-slate-600);
-  --bcn-border:        var(--bcn-slate-200);
+  --bcn-bg:            #F8F9FB;
+  --bcn-surface:       #F1F3F6;
+  --bcn-fg:            #252E3D;
+  --bcn-muted:         #ECEFF4;
+  --bcn-muted-fg:      #5F6B7E;
+  --bcn-border:        #E1E5EB;
   --bcn-border-strong: var(--bcn-slate-300);
   --bcn-code-bg:       var(--bcn-slate-100);
   --bcn-code-fg:       var(--bcn-slate-900);
@@ -49,9 +49,9 @@
 
   /* Layout */
   --bcn-max-width: 50rem;
+  --bcn-text-width: 42.5rem;
   --bcn-container: 75rem;
-  --bcn-header-height: 72px;
-  --bcn-header-height-scrolled: 60px;
+  --bcn-header-height: 64px;
   --bcn-radius-xs: 4px;
   --bcn-radius-sm: 6px;
   --bcn-radius: 8px;
@@ -60,16 +60,12 @@
   --bcn-radius-pill: 9999px;
   --bcn-transition: 150ms cubic-bezier(0.23, 1, 0.32, 1);
 
-  /* Editorial type scale. Reading sizes are set for a 50rem measure, so
-     they run larger than a full-width layout would take: body copy is
-     17px against Pico's 16px root. At this size the 50rem measure runs
-     about 95 characters, past the classic range, so tables and logs fit
-     the column; narrowing --bcn-max-width is the lever if prose reads
-     too wide. */
+  /* Editorial type scale. Body copy is 17px against Pico's 16px root. In a
+     post the text stops at --bcn-text-width, about 70 characters, and only
+     tables go wider. */
   --bcn-text-title:   clamp(2rem, 1.35rem + 2.2vw, 2.75rem);
   --bcn-text-h2:      clamp(1.625rem, 1.45rem + 0.7vw, 2rem);
   --bcn-text-h3:      1.375rem;
-  --bcn-text-lead:    1.375rem;
   --bcn-text-body:    1.0625rem;
   --bcn-text-meta:    0.8125rem;
 
@@ -113,12 +109,12 @@
 }
 
 :root[data-theme="dark"] {
-  --bcn-bg:            var(--bcn-slate-950);
-  --bcn-surface:       var(--bcn-slate-900);
-  --bcn-fg:            var(--bcn-slate-50);
-  --bcn-muted:         var(--bcn-slate-800);
-  --bcn-muted-fg:      var(--bcn-slate-400);
-  --bcn-border:        var(--bcn-slate-700);
+  --bcn-bg:            #0B1120;
+  --bcn-surface:       #131C2E;
+  --bcn-fg:            #D9DFE8;
+  --bcn-muted:         #1A2539;
+  --bcn-muted-fg:      #9FADC1;
+  --bcn-border:        #27344A;
   --bcn-border-strong: var(--bcn-slate-600);
   --bcn-code-bg:       var(--bcn-slate-800);
   --bcn-code-fg:       var(--bcn-slate-50);
@@ -169,6 +165,9 @@ html {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* A jump from the contents list stops below the sticky header. */
+html { scroll-padding-top: calc(var(--bcn-header-height) + 1rem); }
+
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -205,7 +204,7 @@ h1, h2, h3, h4, h5, h6 { color: var(--bcn-fg); }
 
 h1 {
   font-size: var(--bcn-text-title);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.05;
   letter-spacing: -0.02em;
   text-wrap: balance;
@@ -276,7 +275,6 @@ body {
   align-items: center;
   gap: 1.5rem;
   min-height: var(--bcn-header-height);
-  transition: min-height 200ms ease;
 }
 .site-nav-brand {
   flex: 0 0 auto;
@@ -340,9 +338,6 @@ body {
   top: 0;
   z-index: 10;
 }
-.site-nav-fixed.is-scrolled .site-nav-inner {
-  min-height: var(--bcn-header-height-scrolled);
-}
 
 @media (prefers-reduced-motion: no-preference) {
   .site-nav-animated {
@@ -378,8 +373,9 @@ body {
   box-shadow: none;
   color: var(--bcn-muted-fg);
   cursor: pointer;
-  transition: background-color 150ms, color 150ms;
+  transition: background-color 150ms, color 150ms, scale 150ms;
 }
+.header-menu-toggle:active { scale: 0.96; }
 .header-menu-toggle:hover,
 .header-menu-toggle[aria-expanded="true"] {
   background: var(--bcn-muted);
@@ -414,6 +410,10 @@ html:not([data-theme-mode]) .header-menu-toggle .theme-icon-auto { display: bloc
   box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
 }
 .header-menu-panel[hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .header-menu-panel, .site-nav-panel { transition: opacity var(--bcn-transition), transform var(--bcn-transition); }
+  @starting-style { .header-menu-panel, .site-nav-panel { opacity: 0; transform: translateY(-4px); } }
+}
 
 .header-menu-item {
   display: flex;
@@ -521,44 +521,93 @@ html:not([data-theme-mode]) .header-menu-toggle .theme-icon-auto { display: bloc
   border-radius: 0;
 }
 
+/* The blog and its posts read in a narrower frame, header included. */
+body:has(.blog-list, .post--prose) { --bcn-max-width: calc(var(--bcn-text-width) + 2.5rem); }
+
+.bcn-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.blog-list, .post:has(.post-backlink) { margin-top: -1rem; }
 .blog-list-item {
   margin: 0;
-  padding: 1.75rem 0;
+  padding: 2.25rem 0;
   background: none;
   box-shadow: none;
   border-radius: 0;
-  border-bottom: 1px solid var(--bcn-border);
 }
+.blog-list-item + .blog-list-item { border-top: 1px solid var(--bcn-border); }
 .blog-list-item:first-of-type { padding-top: 0; }
-.blog-list-item:last-of-type { border-bottom: 0; padding-bottom: 0; }
-.blog-list > h1 { margin: 0 0 3rem; }
-.blog-list-item--thumb { display: flex; gap: 1.25rem; align-items: flex-start; }
-.blog-list-text { flex: 1; min-width: 0; }
-.blog-list-thumb-link { flex: none; line-height: 0; }
-.blog-list-thumb {
-  width: 96px;
-  height: 64px;
-  object-fit: cover;
-  border-radius: 6px;
-}
-.blog-list-title { margin: 0.375rem 0 0.5rem; font-size: var(--bcn-text-h3); text-wrap: balance; }
-.bcn-nowrap { white-space: nowrap; }
-.blog-list-excerpt {
-  margin: 0;
-  font-size: 1.0625rem;
-  line-height: 1.65;
-  color: var(--bcn-muted-fg);
-  text-wrap: pretty;
-}
+.blog-list-item:last-of-type { padding-bottom: 0; }
+.blog-list-meta { display: flex; align-items: center; gap: 0.5rem; color: var(--bcn-muted-fg); font-size: 0.875rem; }
+.blog-list-meta .post-date { font-size: inherit; line-height: 1.4; }
+.blog-list-meta a { color: inherit; }
+.blog-list-meta a:hover { color: var(--bcn-link); }
 /* Post titles read as headings, not links: the hover state is what marks
    them clickable, so the list does not turn into a wall of accent color. */
+.blog-list-title { margin: 0.25rem 0 0.375rem; font-size: 1.4375rem; font-weight: 600; line-height: 1.28; text-wrap: balance; }
 .blog-list-title a { color: var(--bcn-fg); }
 .blog-list-title a:hover { color: var(--bcn-link); text-decoration: none; }
-.blog-list-meta { display: flex; align-items: center; gap: 0.5rem; color: var(--bcn-muted-fg); font-size: 0.875rem; }
-@media (max-width: 40rem) {
-  .blog-list-item--thumb { gap: 1rem; }
-  .blog-list-thumb { width: 72px; height: 48px; }
+.bcn-nowrap { white-space: nowrap; }
+.blog-list-text { font-size: var(--bcn-text-body); line-height: 1.6; text-wrap: pretty; }
+/* A note has no title, so its text carries the entry and is set larger. */
+.blog-list-text--note { margin-top: 0.375rem; font-size: 1.1875rem; line-height: 1.5; }
+.blog-list-text > * { line-height: inherit; }
+.blog-list-text > :last-child { margin-bottom: 0; }
+.blog-list-text:empty { display: none; }
+.blog-list-text table { display: block; overflow-x: auto; }
+.blog-list-more { display: inline-block; margin-top: 0.25rem; font-size: var(--bcn-text-body); line-height: 1.6; }
+.blog-list-photo { display: block; margin-top: 1rem; }
+.blog-list-photo img { display: block; width: 100%; height: auto; }
+.blog-list-photo img,
+.post--prose .post-content > p img {
+  border-radius: var(--bcn-radius);
+  /* Keeps an edge on a photo as pale as the page, such as one shot in fog. */
+  outline: 1px solid color-mix(in srgb, var(--bcn-fg) 10%, transparent);
+  outline-offset: -1px;
 }
+@media (hover: hover) {
+  .blog-list-item:has(.blog-list-photo:hover) :is(.blog-list-title, .blog-list-meta) a { color: var(--bcn-link); }
+}
+/* Small links get a finger-sized target without moving anything. */
+.blog-list-meta a, .blog-list-more, .post-backlink, a.post-tag { position: relative; }
+:is(.blog-list-meta a, .blog-list-more, .post-backlink, a.post-tag)::after { content: ""; position: absolute; inset: -0.5rem -0.25rem; }
+:is(.blog-list-meta a, .post-backlink)::after { inset-block: -0.75rem; }
+.blog-list-more::after { inset-block: -0.25rem -0.75rem; }
+@media (max-width: 40rem) {
+  .blog-list-title { font-size: 1.3125rem; }
+}
+
+/* A post continues its list entry: same title weight, one step larger, and
+   the text starts on the first screen. */
+.post-header:has(.post-byline) .post-title { margin-bottom: 0.375rem; font-size: clamp(1.625rem, 1.4rem + 1.1vw, 2rem); font-weight: 600; line-height: 1.2; }
+.post-header .post-title + .post-byline { margin-top: 1rem; }
+.post--prose .post-content h2 { margin: 3rem 0 0.75rem; font-size: 1.5rem; font-weight: 600; line-height: 1.28; }
+.post--prose .post-content h3 { margin: 2rem 0 0.5rem; font-size: 1.1875rem; font-weight: 600; line-height: 1.35; }
+.post--prose .post-content h2 + .day-stats { margin-top: -0.375rem; }
+.note .post-content { font-size: 1.1875rem; line-height: 1.5; }
+.note-date { margin: 1rem 0 0; font-size: 0.875rem; }
+
+.post-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--bcn-border);
+}
+.post-nav-link { color: var(--bcn-fg); }
+.post-nav-link:hover { color: var(--bcn-link); text-decoration: none; }
+.post-nav-link--later { grid-column: 2; text-align: right; }
+.post-nav-label { display: block; color: var(--bcn-muted-fg); font-size: 0.875rem; }
+.post-nav-title { font-weight: 600; line-height: 1.35; text-wrap: balance; }
+
 .lang-badge {
   display: inline-block;
   padding: 0 0.375rem;
@@ -588,8 +637,8 @@ html:not([data-theme-mode]) .header-menu-toggle .theme-icon-auto { display: bloc
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
-  margin-bottom: 3rem;
-  font-size: var(--bcn-text-meta);
+  margin-bottom: 1.75rem;
+  font-size: 0.875rem;
   color: var(--bcn-muted-fg);
 }
 .post-backlink:hover { color: var(--bcn-fg); text-decoration: none; }
@@ -603,7 +652,7 @@ html:not([data-theme-mode]) .header-menu-toggle .theme-icon-auto { display: bloc
   font-weight: 400;
   text-transform: capitalize;
   color: var(--bcn-muted-fg);
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.375rem;
 }
 
 /* A quiet line rather than a callout: it tells the reader which language
@@ -617,9 +666,9 @@ html:not([data-theme-mode]) .header-menu-toggle .theme-icon-auto { display: bloc
   color: var(--bcn-muted-fg);
 }
 .post-subtitle {
-  margin: 0 0 2rem;
-  font-size: var(--bcn-text-lead);
-  line-height: 1.6;
+  margin: 0 0 1.25rem;
+  font-size: 1.1875rem;
+  line-height: 1.45;
   color: var(--bcn-muted-fg);
   text-wrap: pretty;
 }
@@ -670,7 +719,20 @@ html:not([data-theme-mode]) .header-menu-toggle .theme-icon-auto { display: bloc
 .post-content p { margin: 0 0 1rem; }
 .post-content ul,
 .post-content ol { margin: 0 0 1rem; }
-.post-content li { margin-bottom: 0.5rem; line-height: 1.6; }
+.post-content :is(ul, ol) { padding-left: 1.375rem; }
+.post-content li { margin-bottom: 0.375rem; padding-left: 0.125rem; line-height: 1.6; }
+/* Blank lines between items in the source must not change the spacing. */
+.post-content li > p { margin-bottom: 0; }
+.post-content li::marker { color: var(--bcn-muted-fg); }
+/* The link colour is quiet, so inside text a thin line marks a link too. */
+.post-content :is(p, li, td) a,
+.blog-list-text a {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+:is(.post-content :is(p, li, td), .blog-list-text) a:hover { text-decoration-color: currentColor; }
 .post-content h2 {
   margin-top: 4rem;
   margin-bottom: 1.25rem;
@@ -707,9 +769,15 @@ html:not([data-theme-mode]) .header-menu-toggle .theme-icon-auto { display: bloc
 :root[data-theme="light"] .post-content pre:has(code) {
   background: var(--bcn-code-bg) !important;
 }
-.post-content table {
-  display: block;
-  overflow-x: auto;
+/* A scroll box on phones; from a tablet up a table fills the column. */
+.post-content table { display: block; overflow-x: auto; font-size: 0.9375rem; line-height: 1.5; }
+.post-content :is(th, td) { padding: 0.625rem 1rem 0.625rem 0; vertical-align: top; }
+.post-content th { border-bottom-width: 1px; font-size: var(--bcn-text-meta); font-weight: 600; color: var(--bcn-muted-fg); }
+/* A date in the first column stays on one line. */
+.post-content td:first-child { min-width: 5rem; }
+.post-content td:first-child a { white-space: nowrap; }
+@media (min-width: 40rem) {
+  .post--prose .post-content table { display: table; width: 100%; }
 }
 .post-content code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em; }
 .post-content :not(pre) > code {
@@ -745,8 +813,7 @@ html:not([data-theme-mode]) .header-menu-toggle .theme-icon-auto { display: bloc
 .post-content .md-alert .md-alert-title {
   margin-bottom: 0.5rem;
   font-size: var(--bcn-text-meta);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 600;
   color: var(--bcn-alert);
   fill: currentColor;
 }
@@ -847,45 +914,16 @@ html:not([data-theme-mode]) .header-menu-toggle .theme-icon-auto { display: bloc
 .author-bio-links a { color: var(--bcn-fg); font-weight: 500; }
 .author-bio-links a:hover { color: var(--bcn-fg); text-decoration: underline; }
 
-/* The rule that says the post ended belongs to whichever block comes first
-   after the body: .post-content when the notice follows it, .author-bio
-   otherwise. Not to .ai-notice itself — a border-top there would meet its
-   accent border-left in a corner, since both belong to the same box and no
-   margin or padding can stand between them. 4rem above and 2rem below is the
-   rhythm .author-bio already sets, so the tail reads the same either way. */
-.post-content:has(+ .ai-notice) {
-  padding-bottom: 4rem;
-  border-bottom: 1px solid var(--bcn-border);
-}
-
-/* Shaped like the post's own blockquotes — a rule on the left, no card — so
-   the note reads in the site's voice. The rule carries the accent and the text
-   stays muted: a note about provenance should not outweigh the post. */
-.ai-notice {
-  /* Measured from the rule above, not from the last paragraph. */
-  margin: 2rem 0 0;
-  padding: 0 0 0 1.25rem;
-  border-left: 3px solid var(--bcn-accent-strong);
-  /* Reading size, not meta size: it is a quote, and it sits outside
-     .post-content so the body size and leading have to be restated here. */
-  font-size: var(--bcn-text-body);
-  line-height: 1.65;
-}
+/* One quiet line about provenance; it should not outweigh the post. */
+.ai-notice { margin: 1.5rem 0 0; font-size: 0.875rem; line-height: 1.5; }
 /* The colour sits here rather than on .ai-notice: Blades colours <p> itself
    (`address,blockquote,dl,ol,p,pre,table,ul { color: var(--pico-color) }`),
    and a declaration on the element always beats a colour inherited from its
    parent. Left on the aside, the note rendered at full --bcn-fg — near-white
    in dark mode. */
 .ai-notice p { margin: 0; color: var(--bcn-muted-fg); }
-/* The rule above the note already closed the post, so the block drops its
-   own and moves up to meet the note: the two read as one closing unit. */
-.ai-notice + .author-bio {
-  margin-top: 2rem;
-  padding-top: 0;
-  border-top: none;
-}
-
 .taxonomies { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.post-content + :is(.taxonomies, .ai-notice) { margin-top: 2.5rem; }
 .taxonomies li { list-style: none; }
 .post-tag {
   display: inline-block;
@@ -941,13 +979,6 @@ a.post-tag:active { scale: 0.96; }
   vertical-align: -1px;
   color: var(--bcn-accent-strong);
 }
-@media (prefers-reduced-motion: no-preference) {
-  .footer-spark { animation: bcn-spark 1.8s ease-in-out infinite; }
-}
-@keyframes bcn-spark {
-  0%, 100% { transform: scale(1);    opacity: 1; }
-  50%      { transform: scale(1.15); opacity: 0.7; }
-}
 
 
 /* ==========================================================================
@@ -956,8 +987,8 @@ a.post-tag:active { scale: 0.96; }
 
    Values are precomputed rather than derived at runtime: with a fixed set of
    presets there is nothing to compute, and staying on hex keeps one notation
-   across the palette. Each pair was measured; the worst is 5.62:1 for a link
-   and 7.82:1 for chip text.
+   across the palette. Each pair was measured; the worst is 5.11:1 for a link
+   and 6.10:1 for chip text.
 
    `purple` has no block on purpose. It is the brand ramp the theme is built
    from, so selecting it leaves every token exactly where bcn.css put it.
@@ -966,20 +997,20 @@ a.post-tag:active { scale: 0.96; }
 /* The light-mode --bcn-accent-strong of every preset is copied into
    admin-next/fields/accent-swatch.js for the admin's colour squares. */
 :root[data-accent="blue"] {
-  --bcn-link:          #115BCC;
-  --bcn-link-hover:    #0045A7;
-  --bcn-ring:          #115BCC;
-  --bcn-accent:        #E6EFFE;
-  --bcn-accent-fg:     #00409D;
-  --bcn-accent-strong: #115BCC;
+  --bcn-link:          #2F5C9E;
+  --bcn-link-hover:    #1F4680;
+  --bcn-ring:          #2F5C9E;
+  --bcn-accent:        #E9EDF3;
+  --bcn-accent-fg:     #4A5872;
+  --bcn-accent-strong: #2F5C9E;
 }
 :root[data-accent="blue"][data-theme="dark"] {
-  --bcn-link:          #7DAEFE;
-  --bcn-link-hover:    #B2CFFF;
-  --bcn-ring:          #7DAEFE;
-  --bcn-accent:        #00215B;
-  --bcn-accent-fg:     #B2CFFF;
-  --bcn-accent-strong: #7DAEFE;
+  --bcn-link:          #8FB2E3;
+  --bcn-link-hover:    #B9D0F1;
+  --bcn-ring:          #8FB2E3;
+  --bcn-accent:        #1D283B;
+  --bcn-accent-fg:     #AEBBCF;
+  --bcn-accent-strong: #8FB2E3;
 }
 
 :root[data-accent="green"] {

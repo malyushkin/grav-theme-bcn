@@ -119,15 +119,4 @@
       }
     });
   }
-
-  /* Sticky-nav shrink on scroll. Independent of the popover: a page that
-     does not render the control still gets the scrolled header state. */
-  var nav = document.querySelector('.site-nav-fixed');
-  if (nav) {
-    var onScroll = function () {
-      nav.classList.toggle('is-scrolled', window.scrollY > 8);
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-  }
 })();

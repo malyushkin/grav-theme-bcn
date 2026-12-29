@@ -1,5 +1,7 @@
 {% set a = bcn_author(page) %}
-{% if a %}
+{# Name, role and photo are in the byline already; the block returns only when
+   it has something to add. #}
+{% if a and (a.contribution or a.bio or a.links) %}
 <aside class="author-bio">
     {% include 'partials/author-avatar.html.twig' with {
         size: 44, author: a.user, author_id: a.id, display_name: a.name

@@ -18,15 +18,13 @@
                 <span class="post-author">{{ a.name }}</span>
                 <span class="post-byline-secondary">
                     {%- if a.role %}{{ a.role }} &middot; {% endif -%}
-                    <time datetime="{{ page.date|date('c') }}">{{ page.date|date('M j, Y') }}</time>
+                    <time datetime="{{ page.date|date('c') }}">{{ page.date|bcn_date(grav.language.getLanguage()|default('en')) }}</time>
                 </span>
             </div>
         {% else %}
             <span class="post-date">
-                <time datetime="{{ page.date|date('c') }}">{{ page.date|date('M j, Y') }}</time>
+                <time datetime="{{ page.date|date('c') }}">{{ page.date|bcn_date(grav.language.getLanguage()|default('en')) }}</time>
             </span>
         {% endif %}
     </div>
-
-    {% include 'partials/taxonomies.html.twig' with { tags_only: true } %}
 </header>

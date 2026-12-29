@@ -35,6 +35,18 @@ class Bcn extends Theme
         $twig->addFilter(
             new TwigFilter('bcn_title', [$this, 'title'], ['is_safe' => ['html']])
         );
+        $twig->addFilter(
+            new TwigFilter('bcn_date', [$this, 'date'])
+        );
+        $twig->addFilter(
+            new TwigFilter('bcn_note_text', [$this, 'noteText'], ['is_safe' => ['html']])
+        );
+        $twig->addFunction(
+            new TwigFunction('bcn_neighbours', [$this, 'neighbours'])
+        );
+        $twig->addFilter(
+            new TwigFilter('bcn_lead', [$this, 'lead'], ['is_safe' => ['html']])
+        );
     }
 
     /**
@@ -82,6 +94,90 @@ class Bcn extends Theme
         $html = preg_replace('/(\p{L})-(?=\p{L})/u', "$1\u{2011}", $html);
 
         return (string) preg_replace('/\d+\s?[–-]\s?\d+/u', '<span class="bcn-nowrap">$0</span>', $html);
+    }
+
+    private const MONTHS_RU = [
+        'января', 'февраля', 'марта', 'апреля', 'мая', 'июня',
+        'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря',
+    ];
+
+    /**
+     * "December 29" or "29 декабря", with the year only when it is not the
+     * current one. The month names are here because intl is optional in PHP
+     * and Grav's own list has no genitive case.
+     */
+    public function date(int $timestamp, string $lang, ?int $now = null): string
+    {
+        $year = date('Y', $timestamp);
+        $past = $year !== date('Y', $now ?? time());
+
+        if ($lang === 'ru') {
+            $day = date('j', $timestamp) . ' ' . self::MONTHS_RU[date('n', $timestamp) - 1];
+
+            return $past ? "$day $year" : $day;
+        }
+
+        return date($past ? 'F j, Y' : 'F j', $timestamp);
+    }
+
+    /**
+     * A note's text for the list, where its photo is already the thumbnail:
+     * the rendered content without images and the tags they leave empty.
+     */
+    public function noteText(string $html): string
+    {
+        $html = preg_replace('/<img\b(?:"[^"]*"|\'[^\']*\'|[^>"\'])*>/i', '', $html);
+        $html = preg_replace('/<p>(?:\s|<br\s*\/?>)+/i', '<p>', $html);
+        do {
+            $html = preg_replace('#<(a|figure|p)\b[^>]*>\s*</\1>#i', '', $html, -1, $count);
+        } while ($count);
+
+        return trim($html);
+    }
+
+    /**
+     * The post's first paragraph for the list. Only top-level paragraphs
+     * count, so a callout or a quote above the text is not taken for it. The
+     * closing full stop goes: "Read on" follows, so the text is not over.
+     */
+    public function lead(string $html): string
+    {
+        $dom = new \DOMDocument();
+        @$dom->loadHTML('<?xml encoding="utf-8"?><body>' . $html . '</body>');
+        foreach ($dom->getElementsByTagName('body')->item(0)->childNodes as $node) {
+            if ($node->nodeName === 'p' && trim($node->textContent) !== '') {
+                return preg_replace('#(?<!\.)\.(?=(?:\s|</\w+>)*$)#', '', $this->noteText($dom->saveHTML($node)));
+            }
+        }
+
+        return '';
+    }
+
+    /**
+     * The posts published before and after this one. Notes are left out: they
+     * have no title to print on the link. A page at the top level is not in a
+     * blog, its siblings are the menu.
+     */
+    public function neighbours($page): array
+    {
+        $parent = $page->parent();
+        if (!$parent || $parent->root()) {
+            return ['earlier' => null, 'later' => null];
+        }
+
+        $posts = [];
+        $siblings = $parent->children()->nonModular()->routable()->published();
+        foreach ($siblings->order('date', 'desc') as $post) {
+            if ($post->template() !== 'note') {
+                $posts[] = $post;
+            }
+        }
+        $i = array_search($page->slug(), array_map(fn($p) => $p->slug(), $posts), true);
+
+        return [
+            'earlier' => $posts[$i + 1] ?? null,
+            'later'   => $posts[$i - 1] ?? null,
+        ];
     }
 
     /**

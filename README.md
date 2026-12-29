@@ -11,17 +11,18 @@ palette, and a header with a real menu. Named after BCN, the airport its author 
   on phones. Keyboard friendly: Escape closes a menu and returns focus.
 - Light, dark and auto (follow the OS) modes, remembered per visitor.
 - Five accent colours, each with a matching favicon.
-- Blog list with the date first and a thumbnail: the post's frontmatter `image`, else the first local image its body
-  shows.
+- Blog list that reads like a channel: the first paragraph and a full-width picture, which is the post's frontmatter
+  `image` or else the first local image its body shows.
 - Titles never break inside a hyphenated word or a numeric range ("New-York", "24–29").
 - Multi-language aware: a post shown in a fallback language gets a badge in the list and a one-line note above the text.
-- Author byline and bio from Grav user accounts, and an optional notice on posts drafted by an AI agent account.
+- Author byline from Grav user accounts, with a closing block when the account has a bio or links, and an optional notice on posts drafted by an AI agent account.
 - No build step: plain Twig, CSS and one small JavaScript file. Blades CSS ships in `css/vendor/`.
 
 ## Supported page templates
 
 - `blog`: a list of the page's children
 - `item`: a post
+- `note`: a short post without a visible title, see [Notes](#notes)
 - `default`: a plain page
 - `error`: the 404 page
 
@@ -63,11 +64,29 @@ The AI notice ships off: `ai_notice_enabled: 0` and an empty `ai_notice_authors`
 `author` is one of those accounts gets a line at the end saying an AI assistant drafted it. The account picker comes
 from the `api` plugin's Admin 2 fields; on the classic admin, set the list in `user/config/themes/bcn.yaml`.
 
+## Notes
+
+A note is a short post: a few sentences, a photo, or both. Create the page file as `note.md` (`note.en.md` on a
+multilingual site) next to your posts, or pick the Note template in the admin.
+
+```markdown
+---
+title: Pickleball in Central Park
+date: 27-12-2026
+---
+![The courts](courts.jpg)
+
+In Central Park I stumbled on pickleball courts.
+```
+
+The blog list prints the whole text and the first photo. The title shows only in the browser tab and in the admin,
+and screen readers announce it on the note's own page.
+
 ## Post authors
 
 A post's `author` in the frontmatter is matched against a Grav user account. The byline shows the account's
-`fullname` and `title`, and the block at the end of the post adds its `bio`. Without an account, set the same values
-per page:
+`fullname` and `title`, and a block at the end of the post shows its `bio` and `links` when it has any. Without an
+account, set the same values per page:
 
 ```yaml
 author: jane

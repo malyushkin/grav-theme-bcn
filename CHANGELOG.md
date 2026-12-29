@@ -1,3 +1,28 @@
+# v1.1.0
+## 12/30/2026
+
+1. [](#new)
+    * The blog list reads like a channel: each post shows its first paragraph, without the closing full stop, and a full-width picture instead of a subtitle and a 96x64 thumbnail, so a reader sees what a post is about without opening it
+    * Notes: a page with the `note` template shows in the list as its whole text and first photo, without a title, so a few sentences are enough to publish
+    * A post ends with links to the earlier and the later post, so a reader does not have to go back to the list
+1. [](#improved)
+    * Quieter colours: an off-white page `#F8F9FB`, dark grey text, a softer `blue` accent with a matching favicon, and a deep blue dark mode `#0B1120` instead of near-black. Photos are now the brightest thing on the page
+    * Links inside text have a thin underline, because the quieter colour alone is easy to miss
+    * The blog and its posts are 42.5rem wide, about 70 characters per line, because 50rem was too wide to read comfortably
+    * Post titles and headings are smaller and bolder, matching the list, and tags moved to the end of the post, so the text starts higher
+    * Tables line up with the text and fill the column, and a date in the first column no longer breaks into three lines on a phone
+    * List items have the same spacing whether or not the source has blank lines between them
+    * The block about the author shows only when it has a bio, links or a contribution. The byline already has the name, role and photo
+    * The AI notice is one quiet line
+    * Pictures in posts have the same rounded corners as in the list, and a hairline keeps the edge of very pale photos
+    * The header keeps one height while scrolling, the menus fade in, and the footer spark no longer blinks
+    * The date, tags, back link and "Read on" are easier to tap on a phone
+    * The blog title above the list is there for screen readers only, so the first post starts higher
+    * Dates follow the page language and leave out the current year: "December 29", "29 декабря"
+    * The interface is translated into Russian, except the footer line
+1. [](#bugfix)
+    * A link to a heading stops below the sticky header, which used to cover the heading
+
 # v1.0.2
 ## 12/17/2026
 

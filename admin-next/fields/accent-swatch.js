@@ -11,7 +11,7 @@ const TAG = window.__GRAV_FIELD_TAG;
 // two in step: the admin cannot read the site's stylesheet.
 const COLORS = {
     purple: '#9333EA',
-    blue: '#115BCC',
+    blue: '#2F5C9E',
     green: '#017832',
     amber: '#8A5600',
     rose: '#BA0036',

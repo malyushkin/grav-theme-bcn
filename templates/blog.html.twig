@@ -2,7 +2,7 @@
 
 {% block content %}
 <section class="blog-list">
-    <h1 class="post-title">{{ page.title }}</h1>
+    <h1 class="bcn-sr-only">{{ page.title }}</h1>
 
     {% if page.header.content %}
         {% if page.header.content is not iterable %}
@@ -13,33 +13,32 @@
     {% endif %}
 
     {% for child in page.collection %}
-    {# The list entry's blurb is the post's own subtitle. Grav's summary() is
-       deliberately not used as a fallback: with summaries disabled on the blog
-       page it returns the entire post, and truncating that mid-word drags any
-       leading heading in with it. #}
-    {% set thumb = bcn_thumbnail(child) %}
-    <article class="blog-list-item{{ thumb ? ' blog-list-item--thumb' }}">
-        <div class="blog-list-text">
-            <div class="blog-list-meta">
-                <span class="post-date">
-                    <time datetime="{{ child.date|date('c') }}">{{ child.date|date('M j, Y') }}</time>
-                </span>
-                {% if child.language and child.language != grav.language.getLanguage() %}
-                <span class="lang-badge" lang="{{ child.language }}"
-                      title="{{ ('THEME_BCN.TRANSLATION.ORIGINAL_' ~ child.language|upper)|t|e('html_attr') }}">{{ child.language|upper }}</span>
-                {% endif %}
-            </div>
-            <h2 class="blog-list-title">
-                <a href="{{ child.url }}">{{ child.title|bcn_title }}</a>
-            </h2>
-            {% if child.header.subtitle %}
-            <p class="blog-list-excerpt">{{ child.header.subtitle }}</p>
+    {# A post shows its first paragraph and links on; a note has no title and
+       prints whole. The subtitle stands in for a post with no paragraph. #}
+    {% set photo = bcn_thumbnail(child) %}
+    {% set is_note = child.template == 'note' %}
+    {% set lang = grav.language.getLanguage()|default('en') %}
+    {% set text = child.content|external_links %}
+    <article class="blog-list-item">
+        <div class="blog-list-meta">
+            {% set time %}<time datetime="{{ child.date|date('c') }}">{{ child.date|bcn_date(lang) }}</time>{% endset %}
+            {% if is_note %}<a class="post-date" href="{{ child.url }}">{{ time }}</a>{% else %}<span class="post-date">{{ time }}</span>{% endif %}
+            {% if child.language and child.language != lang %}
+            <span class="lang-badge" lang="{{ child.language }}"
+                  title="{{ ('THEME_BCN.TRANSLATION.ORIGINAL_' ~ child.language|upper)|t|e('html_attr') }}">{{ child.language|upper }}</span>
             {% endif %}
         </div>
-        {% if thumb %}
-        {# 2x the displayed 96x64 so the crop stays sharp on retina screens #}
-        <a class="blog-list-thumb-link" href="{{ child.url }}" tabindex="-1" aria-hidden="true">
-            <img class="blog-list-thumb" src="{{ thumb.cropZoom(192, 128).url }}" width="96" height="64" loading="lazy" alt="">
+        {% if is_note %}
+        <div class="blog-list-text blog-list-text--note" lang="{{ child.language|default(lang) }}">{{ photo ? text|bcn_note_text : text|raw }}</div>
+        {% else %}
+        <h2 class="blog-list-title"><a href="{{ child.url }}">{{ child.title|bcn_title }}</a></h2>
+        <div class="blog-list-text" lang="{{ child.language|default(lang) }}">{{ text|bcn_lead ?: child.header.subtitle }}</div>
+        <a class="blog-list-more" href="{{ child.url }}" aria-label="{{ 'THEME_BCN.BLOG.READ_ON'|t }}: {{ child.title }}">{{ 'THEME_BCN.BLOG.READ_ON'|t }}</a>
+        {% endif %}
+        {% if photo %}
+        {# 2x the displayed 680x453 so the crop stays sharp on retina screens #}
+        <a class="blog-list-photo" href="{{ child.url }}" tabindex="-1" aria-hidden="true">
+            <img src="{{ photo.cropZoom(1360, 906).url }}" width="680" height="453"{{ loop.first ? '' : ' loading="lazy"' }} alt="">
         </a>
         {% endif %}
     </article>
