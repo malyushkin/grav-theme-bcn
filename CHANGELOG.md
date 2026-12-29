@@ -7,6 +7,9 @@
     * A post ends with links to the earlier and the later post, so a reader does not have to go back to the list
 1. [](#improved)
     * The blog and its posts are 42.5rem wide, about 70 characters per line, because 50rem was too wide to read comfortably. Tables still use 50rem
+    * Dark mode sits on a deep blue `#0B1120` instead of near-black, with slightly softer text and lines, so photos and long posts are easier on the eyes
+    * Post titles and headings are smaller and bolder, matching the list, and the header above the text is about 70px shorter
+    * Pictures in posts have the same rounded corners as in the list, and a hairline keeps the edge of very pale photos
     * The blog title above the list is there for screen readers only, so the first post starts higher
     * Dates follow the page language and leave out the current year: "December 29", "29 декабря"
     * The back link and the list's page links are translated into Russian

@@ -111,12 +111,12 @@
 }
 
 :root[data-theme="dark"] {
-  --bcn-bg:            var(--bcn-slate-950);
-  --bcn-surface:       var(--bcn-slate-900);
-  --bcn-fg:            var(--bcn-slate-50);
-  --bcn-muted:         var(--bcn-slate-800);
-  --bcn-muted-fg:      var(--bcn-slate-400);
-  --bcn-border:        var(--bcn-slate-700);
+  --bcn-bg:            #0B1120;
+  --bcn-surface:       #131C2E;
+  --bcn-fg:            #E6EBF2;
+  --bcn-muted:         #1A2539;
+  --bcn-muted-fg:      #9FADC1;
+  --bcn-border:        #27344A;
   --bcn-border-strong: var(--bcn-slate-600);
   --bcn-code-bg:       var(--bcn-slate-800);
   --bcn-code-fg:       var(--bcn-slate-50);
@@ -539,7 +539,7 @@ body:has(.blog-list, .post--prose) { --bcn-max-width: calc(var(--bcn-text-width)
 .blog-list { margin-top: -1rem; }
 .blog-list-item {
   margin: 0;
-  padding: 2rem 0 2.5rem;
+  padding: 2.25rem 0;
   background: none;
   box-shadow: none;
   border-radius: 0;
@@ -553,23 +553,43 @@ body:has(.blog-list, .post--prose) { --bcn-max-width: calc(var(--bcn-text-width)
 .blog-list-meta a:hover { color: var(--bcn-link); }
 /* Post titles read as headings, not links: the hover state is what marks
    them clickable, so the list does not turn into a wall of accent color. */
-.blog-list-title { margin: 0.125rem 0 0.25rem; font-size: 1.4375rem; font-weight: 600; line-height: 1.28; text-wrap: balance; }
+.blog-list-title { margin: 0.25rem 0 0.375rem; font-size: 1.4375rem; font-weight: 600; line-height: 1.28; text-wrap: balance; }
 .blog-list-title a { color: var(--bcn-fg); }
 .blog-list-title a:hover { color: var(--bcn-link); text-decoration: none; }
 .bcn-nowrap { white-space: nowrap; }
-.blog-list-text { font-size: var(--bcn-text-body); line-height: 1.55; text-wrap: pretty; }
+.blog-list-text { font-size: var(--bcn-text-body); line-height: 1.6; text-wrap: pretty; }
+/* A note has no title, so its text carries the entry and is set larger. */
+.blog-list-text--note { margin-top: 0.375rem; font-size: 1.1875rem; line-height: 1.5; }
 .blog-list-text > * { line-height: inherit; }
 .blog-list-text > :last-child { margin-bottom: 0; }
 .blog-list-text:empty { display: none; }
 .blog-list-text table { display: block; overflow-x: auto; }
-.blog-list-more { font-size: var(--bcn-text-body); line-height: 1.55; }
-.blog-list-photo { display: block; margin-top: 0.8rem; }
-.blog-list-photo img { display: block; width: 100%; height: auto; border-radius: var(--bcn-radius); }
+.blog-list-more { display: inline-block; margin-top: 0.25rem; font-size: var(--bcn-text-body); line-height: 1.6; }
+.blog-list-photo { display: block; margin-top: 1rem; }
+.blog-list-photo img { display: block; width: 100%; height: auto; }
+.blog-list-photo img,
+.post--prose .post-content > p img {
+  border-radius: var(--bcn-radius);
+  /* Keeps an edge on a photo as pale as the page, such as one shot in fog. */
+  outline: 1px solid color-mix(in srgb, var(--bcn-fg) 10%, transparent);
+  outline-offset: -1px;
+}
 @media (max-width: 40rem) {
   .blog-list-title { font-size: 1.3125rem; }
 }
 
-.note-date { margin: 1.5rem 0 0; }
+/* A post continues its list entry: same title weight, one step larger, and
+   the text starts on the first screen. */
+.post--prose .post-backlink { margin-bottom: 1.75rem; font-size: 0.875rem; }
+.post--prose .post-section { margin-bottom: 0.375rem; }
+.post--prose .post-title { margin-bottom: 0.375rem; font-size: clamp(1.625rem, 1.4rem + 1.1vw, 2rem); font-weight: 600; line-height: 1.2; }
+.post--prose .post-subtitle { margin-bottom: 1.25rem; font-size: 1.1875rem; line-height: 1.45; }
+.post--prose .post-content h2 { margin: 3rem 0 0.75rem; font-size: 1.5rem; font-weight: 600; line-height: 1.28; }
+.post--prose .post-content h3 { margin: 2rem 0 0.5rem; font-size: 1.1875rem; font-weight: 600; line-height: 1.35; }
+.post--prose { margin-top: -1rem; }
+.post--prose .post-content h2 + .day-stats { margin-top: -0.375rem; }
+.note .post-content { font-size: 1.1875rem; line-height: 1.5; }
+.note-date { margin: 1rem 0 0; font-size: 0.875rem; }
 
 .post-nav {
   display: grid;
