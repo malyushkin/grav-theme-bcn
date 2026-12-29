@@ -10,6 +10,7 @@
     * Dark mode sits on a deep blue `#0B1120` instead of near-black, with slightly softer text and lines, so photos and long posts are easier on the eyes
     * Post titles and headings are smaller and bolder, matching the list, and the header above the text is about 70px shorter
     * Pictures in posts have the same rounded corners as in the list, and a hairline keeps the edge of very pale photos
+    * A link to a heading stops below the sticky header, which used to cover the heading
     * The blog title above the list is there for screen readers only, so the first post starts higher
     * Dates follow the page language and leave out the current year: "December 29", "29 декабря"
     * The back link and the list's page links are translated into Russian

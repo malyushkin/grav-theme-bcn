@@ -167,6 +167,9 @@ html {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* A jump from the contents list stops below the sticky header. */
+html { scroll-padding-top: calc(var(--bcn-header-height-scrolled) + 1rem); }
+
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
