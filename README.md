@@ -11,8 +11,8 @@ palette, and a header with a real menu. Named after BCN, the airport its author 
   on phones. Keyboard friendly: Escape closes a menu and returns focus.
 - Light, dark and auto (follow the OS) modes, remembered per visitor.
 - Five accent colours, each with a matching favicon.
-- Blog list with the date first and a thumbnail: the post's frontmatter `image`, else the first local image its body
-  shows.
+- Blog list that reads like a channel: the first paragraph and a full-width picture, which is the post's frontmatter
+  `image` or else the first local image its body shows.
 - Titles never break inside a hyphenated word or a numeric range ("New-York", "24–29").
 - Multi-language aware: a post shown in a fallback language gets a badge in the list and a one-line note above the text.
 - Author byline and bio from Grav user accounts, and an optional notice on posts drafted by an AI agent account.

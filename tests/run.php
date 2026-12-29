@@ -35,5 +35,13 @@ same('', $theme->noteText('<p><img src="a.jpg"><br></p>'), 'a photo and a line b
 same('', $theme->noteText('<figure><img src="a.jpg"></figure>'), 'a figure alone');
 same("<p>One</p>\n<p>Two</p>", $theme->noteText("<p>One</p>\n<p><img src=\"a.jpg\"><img src=\"b.jpg\"></p><p>Two</p>"), 'two photos between paragraphs');
 
+$lead = fn(string $html) => $theme->lead($html);
+same('<p>First <a href="/x">one</a> – да</p>', $lead('<h2>Head</h2><p>First <a href="/x">one</a> – да</p><p>Second</p>'), 'the first paragraph, with its link');
+same('<p>Text</p>', $lead('<p><img src="a.jpg"></p><p>Text</p>'), 'a photo before the first paragraph');
+same('<p>Text</p>', $lead('<div class="md-alert"><p>Note</p></div><blockquote><p>Quote</p></blockquote><p>Text</p>'), 'callouts and quotes are skipped');
+same('<p>Text</p>', $lead('<p><img src="a.jpg"> Text</p>'), 'a photo inside the first paragraph');
+same('', $lead('<ul><li>One</li></ul>'), 'no paragraph');
+same('', $lead(''), 'an empty post');
+
 echo $failures ? "$failures failed\n" : "OK\n";
 exit($failures ? 1 : 0);

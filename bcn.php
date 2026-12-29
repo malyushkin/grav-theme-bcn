@@ -44,6 +44,9 @@ class Bcn extends Theme
         $twig->addFunction(
             new TwigFunction('bcn_neighbours', [$this, 'neighbours'])
         );
+        $twig->addFilter(
+            new TwigFilter('bcn_lead', [$this, 'lead'], ['is_safe' => ['html']])
+        );
     }
 
     /**
@@ -130,6 +133,23 @@ class Bcn extends Theme
         } while ($count);
 
         return trim($html);
+    }
+
+    /**
+     * The post's first paragraph for the list. Only top-level paragraphs
+     * count, so a callout or a quote above the text is not taken for it.
+     */
+    public function lead(string $html): string
+    {
+        $dom = new \DOMDocument();
+        @$dom->loadHTML('<?xml encoding="utf-8"?><body>' . $html . '</body>');
+        foreach ($dom->getElementsByTagName('body')->item(0)->childNodes as $node) {
+            if ($node->nodeName === 'p' && trim($node->textContent) !== '') {
+                return $this->noteText($dom->saveHTML($node));
+            }
+        }
+
+        return '';
     }
 
     /**

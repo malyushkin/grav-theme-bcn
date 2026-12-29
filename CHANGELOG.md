@@ -2,12 +2,12 @@
 ## 12/29/2026
 
 1. [](#new)
-    * Notes: a page with the `note` template shows in the blog list as its whole text and first photo, without a title, so a few sentences are enough to publish
+    * The blog list reads like a channel: each post shows its first paragraph and a full-width picture instead of a subtitle and a 96x64 thumbnail, so a reader sees what a post is about without opening it
+    * Notes: a page with the `note` template shows in the list as its whole text and first photo, without a title, so a few sentences are enough to publish
     * A post ends with links to the earlier and the later post, so a reader does not have to go back to the list
 1. [](#improved)
-    * List pictures are 152x101 instead of 96x64, and the blog title above the list is there for screen readers only, so the first post starts higher
-    * List titles are bolder and the rows closer together, so more posts fit on the first screen
-    * Text in posts stops at 42.5rem, about 70 characters per line, because 50rem was too wide to read comfortably. Tables still use 50rem
+    * The blog and its posts are 42.5rem wide, about 70 characters per line, because 50rem was too wide to read comfortably. Tables still use 50rem
+    * The blog title above the list is there for screen readers only, so the first post starts higher
     * Dates follow the page language and leave out the current year: "December 29", "29 декабря"
     * The back link and the list's page links are translated into Russian
 

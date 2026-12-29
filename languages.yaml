@@ -32,6 +32,7 @@ en:
     BLOG:
       ALL_POSTS: All posts
       MORE_POSTS: More posts
+      READ_ON: Read on
       NEWER: Newer
       OLDER: Older
       EARLIER: Earlier
@@ -70,6 +71,7 @@ ru:
     BLOG:
       ALL_POSTS: Все записи
       MORE_POSTS: Другие записи
+      READ_ON: Читать дальше
       NEWER: Новее
       OLDER: Старше
       EARLIER: Раньше
