@@ -40,6 +40,10 @@ same('<p>First <a href="/x">one</a> – да</p>', $lead('<h2>Head</h2><p>First 
 same('<p>Text</p>', $lead('<p><img src="a.jpg"></p><p>Text</p>'), 'a photo before the first paragraph');
 same('<p>Text</p>', $lead('<div class="md-alert"><p>Note</p></div><blockquote><p>Quote</p></blockquote><p>Text</p>'), 'callouts and quotes are skipped');
 same('<p>Text</p>', $lead('<p><img src="a.jpg"> Text</p>'), 'a photo inside the first paragraph');
+same('<p>One. Two</p>', $lead('<p>One. Two.</p>'), 'the closing full stop goes');
+same('<p>See <a href="/x">this</a></p>', $lead('<p>See <a href="/x">this.</a></p>'), 'a full stop inside a closing link');
+same('<p>Wait...</p>', $lead('<p>Wait...</p>'), 'an ellipsis stays');
+same('<p>Really?</p>', $lead('<p>Really?</p>'), 'a question mark stays');
 same('', $lead('<ul><li>One</li></ul>'), 'no paragraph');
 same('', $lead(''), 'an empty post');
 

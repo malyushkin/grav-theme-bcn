@@ -2,7 +2,7 @@
 ## 12/29/2026
 
 1. [](#new)
-    * The blog list reads like a channel: each post shows its first paragraph and a full-width picture instead of a subtitle and a 96x64 thumbnail, so a reader sees what a post is about without opening it
+    * The blog list reads like a channel: each post shows its first paragraph, without the closing full stop, and a full-width picture instead of a subtitle and a 96x64 thumbnail, so a reader sees what a post is about without opening it
     * Notes: a page with the `note` template shows in the list as its whole text and first photo, without a title, so a few sentences are enough to publish
     * A post ends with links to the earlier and the later post, so a reader does not have to go back to the list
 1. [](#improved)
