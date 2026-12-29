@@ -568,6 +568,7 @@ html:not([data-theme-mode]) .header-menu-toggle .theme-icon-auto { display: bloc
 .blog-list-note > * { line-height: inherit; }
 .blog-list-note > :last-child { margin-bottom: 0; }
 .blog-list-note:empty { display: none; }
+.blog-list-note table { display: block; overflow-x: auto; }
 .blog-list-meta .post-date { font-size: inherit; line-height: 1.4; }
 .blog-list-meta a { color: inherit; }
 .blog-list-meta a:hover { color: var(--bcn-link); }

@@ -31,7 +31,7 @@
                 {% endif %}
             </div>
             {% if is_note %}
-            <div class="blog-list-note" lang="{{ child.language|default(lang) }}">{{ child.content|external_links|bcn_note_text }}</div>
+            <div class="blog-list-note" lang="{{ child.language|default(lang) }}">{% set text = child.content|external_links %}{{ thumb ? text|bcn_note_text : text|raw }}</div>
             {% else %}
             <h2 class="blog-list-title">
                 <a href="{{ child.url }}">{{ child.title|bcn_title }}</a>

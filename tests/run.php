@@ -30,6 +30,8 @@ same('<p>Two <a href="/x">words</a></p>', $theme->noteText('<p>Two <a href="/x">
 same('<p>Text</p>', $theme->noteText("<p><img src=\"a.jpg\" alt=\"A > B\"></p>\n<p>Text</p>"), 'a photo in its own paragraph');
 same('<p>Text</p>', $theme->noteText('<p><img src="a.jpg" /> Text</p>'), 'a photo before the text');
 same('', $theme->noteText('<p><a href="a.jpg"><img src="a.jpg"></a></p>'), 'a linked photo alone');
+same('<p>Text</p>', $theme->noteText("<p><img src=\"a.jpg\"><br />\nText</p>"), 'a line break after the photo');
+same('', $theme->noteText('<p><img src="a.jpg"><br></p>'), 'a photo and a line break alone');
 same('', $theme->noteText('<figure><img src="a.jpg"></figure>'), 'a figure alone');
 same("<p>One</p>\n<p>Two</p>", $theme->noteText("<p>One</p>\n<p><img src=\"a.jpg\"><img src=\"b.jpg\"></p><p>Two</p>"), 'two photos between paragraphs');
 

@@ -124,31 +124,38 @@ class Bcn extends Theme
     public function noteText(string $html): string
     {
         $html = preg_replace('/<img\b(?:"[^"]*"|\'[^\']*\'|[^>"\'])*>/i', '', $html);
+        $html = preg_replace('/<p>(?:\s|<br\s*\/?>)+/i', '<p>', $html);
         do {
             $html = preg_replace('#<(a|figure|p)\b[^>]*>\s*</\1>#i', '', $html, -1, $count);
         } while ($count);
 
-        return trim(preg_replace('/<p>\s+/', '<p>', $html));
+        return trim($html);
     }
 
     /**
      * The posts published before and after this one. Notes are left out: they
-     * have no title to print on the link.
+     * have no title to print on the link. A page at the top level is not in a
+     * blog, its siblings are the menu.
      */
     public function neighbours($page): array
     {
+        $parent = $page->parent();
+        if (!$parent || $parent->root()) {
+            return ['earlier' => null, 'later' => null];
+        }
+
         $posts = [];
-        foreach ($page->parent()->children()->published() as $post) {
+        $siblings = $parent->children()->nonModular()->routable()->published();
+        foreach ($siblings->order('date', 'desc') as $post) {
             if ($post->template() !== 'note') {
                 $posts[] = $post;
             }
         }
-        usort($posts, fn($a, $b) => [$a->date(), $a->slug()] <=> [$b->date(), $b->slug()]);
         $i = array_search($page->slug(), array_map(fn($p) => $p->slug(), $posts), true);
 
         return [
-            'earlier' => $posts[$i - 1] ?? null,
-            'later'   => $posts[$i + 1] ?? null,
+            'earlier' => $posts[$i + 1] ?? null,
+            'later'   => $posts[$i - 1] ?? null,
         ];
     }
 
