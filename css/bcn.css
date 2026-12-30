@@ -841,6 +841,7 @@ body:has(.blog-list, .post--prose) { --bcn-max-width: calc(var(--bcn-text-width)
 .author-bio-info {
   display: flex;
   flex-direction: column;
+  align-self: center; /* two short lines sit in the middle of the photo */
   gap: 2px;
   min-width: 0;
 }
