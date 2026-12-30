@@ -1,3 +1,10 @@
+# v1.1.2
+## 12/30/2026
+
+1. [](#bugfix)
+    * The block about the author is back for an author without a bio or links. Their posts ended without it, as if nobody had signed them
+    * The name and the role stand in the middle of the photo when the block has no other text. They stood a little too high
+
 # v1.1.1
 ## 12/30/2026
 
