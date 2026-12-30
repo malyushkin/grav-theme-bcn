@@ -1,3 +1,9 @@
+# v1.1.1
+## 12/30/2026
+
+1. [](#improved)
+    * The author at the end of a post is a quiet block, with the AI notice right above it and the links to other posts right under it. Two lines and wide gaps used to split the end of a post into three pieces
+
 # v1.1.0
 ## 12/30/2026
 
