@@ -27,7 +27,7 @@ en:
     AI_NOTICE_ENABLED_HELP: 'Show a note at the end of a post written by one of the accounts below.'
     AI_NOTICE_AUTHORS_LABEL: Agent Accounts
     AI_NOTICE_AUTHORS_HELP: 'Accounts that publish as an agent. A post by one of these carries the notice at the end, when the notice is on.'
-    AI_NOTICE: 'This post was drafted by an AI assistant. A human read it before it went up.'
+    AI_NOTICE: 'This post was drafted by an AI assistant. A human read it before it went up'
     AUTHOR_CONTRIBUTION: 'In this post:'
     BLOG:
       ALL_POSTS: All posts
@@ -69,7 +69,7 @@ ru:
     WARNING: Внимание
     CAUTION: Осторожно
   THEME_BCN:
-    AI_NOTICE: 'Этот пост написал ИИ-помощник. Перед публикацией его прочитал человек.'
+    AI_NOTICE: 'Этот пост написал ИИ-помощник. Перед публикацией его прочитал человек'
     MENU:
       LABEL: Меню
     LANG_SWITCH:
