@@ -41,6 +41,9 @@ class Bcn extends Theme
         $twig->addFilter(
             new TwigFilter('bcn_note_text', [$this, 'noteText'], ['is_safe' => ['html']])
         );
+        $twig->addFilter(
+            new TwigFilter('bcn_caption', [$this, 'caption'], ['is_safe' => ['html']])
+        );
         $twig->addFunction(
             new TwigFunction('bcn_neighbours', [$this, 'neighbours'])
         );
@@ -120,13 +123,29 @@ class Bcn extends Theme
         return date($past ? 'F j, Y' : 'F j', $timestamp);
     }
 
+    private const IMG = '<img\b(?:"[^"]*"|\'[^\']*\'|[^>"\'])*>';
+
+    /** A photo's caption is the `<small>` right after it in the same paragraph. */
+    private const CAPTION = '(?:\s|<br\s*\/?>)*<small>(.*?)<\/small>';
+
+    /**
+     * The caption of the first photo in the content, for the list.
+     */
+    public function caption(string $html): string
+    {
+        preg_match('/' . self::IMG . '(?:' . self::CAPTION . ')?/is', $html, $match);
+
+        return trim($match[1] ?? '');
+    }
+
     /**
      * A note's text for the list, where its photo is already the thumbnail:
-     * the rendered content without images and the tags they leave empty.
+     * the rendered content without images, their captions and the tags they
+     * leave empty.
      */
     public function noteText(string $html): string
     {
-        $html = preg_replace('/<img\b(?:"[^"]*"|\'[^\']*\'|[^>"\'])*>/i', '', $html);
+        $html = preg_replace('/' . self::IMG . '(?:' . self::CAPTION . ')?/is', '', $html);
         $html = preg_replace('/<p>(?:\s|<br\s*\/?>)+/i', '<p>', $html);
         do {
             $html = preg_replace('#<(a|figure|p)\b[^>]*>\s*</\1>#i', '', $html, -1, $count);
@@ -145,8 +164,9 @@ class Bcn extends Theme
         $dom = new \DOMDocument();
         @$dom->loadHTML('<?xml encoding="utf-8"?><body>' . $html . '</body>');
         foreach ($dom->getElementsByTagName('body')->item(0)->childNodes as $node) {
-            if ($node->nodeName === 'p' && trim($node->textContent) !== '') {
-                return preg_replace('#(?<!\.)\.(?=(?:\s|</\w+>)*$)#', '', $this->noteText($dom->saveHTML($node)));
+            $text = $node->nodeName === 'p' ? $this->noteText($dom->saveHTML($node)) : '';
+            if (trim(strip_tags($text)) !== '') {
+                return preg_replace('#(?<!\.)\.(?=(?:\s|</\w+>)*$)#', '', $text);
             }
         }
 
@@ -154,8 +174,8 @@ class Bcn extends Theme
     }
 
     /**
-     * The posts published before and after this one. Notes are left out: they
-     * have no title to print on the link. A page at the top level is not in a
+     * The posts published before and after this one. Notes are left out: the
+     * list already prints them whole. A page at the top level is not in a
      * blog, its siblings are the menu.
      */
     public function neighbours($page): array

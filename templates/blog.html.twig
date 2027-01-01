@@ -13,25 +13,24 @@
     {% endif %}
 
     {% for child in page.collection %}
-    {# A post shows its first paragraph and links on; a note has no title and
-       prints whole. The subtitle stands in for a post with no paragraph. #}
+    {# A post shows its first paragraph and links on; a note prints whole.
+       The subtitle stands in for a post with no paragraph. #}
     {% set photo = bcn_thumbnail(child) %}
     {% set is_note = child.template == 'note' %}
     {% set lang = grav.language.getLanguage()|default('en') %}
     {% set text = child.content|external_links %}
     <article class="blog-list-item">
         <div class="blog-list-meta">
-            {% set time %}<time datetime="{{ child.date|date('c') }}">{{ child.date|bcn_date(lang) }}</time>{% endset %}
-            {% if is_note %}<a class="post-date" href="{{ child.url }}">{{ time }}</a>{% else %}<span class="post-date">{{ time }}</span>{% endif %}
+            <span class="post-date"><time datetime="{{ child.date|date('c') }}">{{ child.date|bcn_date(lang) }}</time></span>
             {% if child.language and child.language != lang %}
             <span class="lang-badge" lang="{{ child.language }}"
                   title="{{ ('THEME_BCN.TRANSLATION.ORIGINAL_' ~ child.language|upper)|t|e('html_attr') }}">{{ child.language|upper }}</span>
             {% endif %}
         </div>
-        {% if is_note %}
-        <div class="blog-list-text blog-list-text--note" lang="{{ child.language|default(lang) }}">{{ photo ? text|bcn_note_text : text|raw }}</div>
-        {% else %}
         <h2 class="blog-list-title"><a href="{{ child.url }}">{{ child.title|bcn_title }}</a></h2>
+        {% if is_note %}
+        <div class="blog-list-text" lang="{{ child.language|default(lang) }}">{{ photo ? text|bcn_note_text : text|raw }}</div>
+        {% else %}
         <div class="blog-list-text" lang="{{ child.language|default(lang) }}">{{ text|bcn_lead ?: child.header.subtitle }}</div>
         <a class="blog-list-more" href="{{ child.url }}" aria-label="{{ 'THEME_BCN.BLOG.READ_ON'|t }}: {{ child.title }}">{{ 'THEME_BCN.BLOG.READ_ON'|t }}</a>
         {% endif %}
@@ -40,6 +39,8 @@
         <a class="blog-list-photo" href="{{ child.url }}" tabindex="-1" aria-hidden="true">
             <img src="{{ photo.cropZoom(1360, 906).url }}" width="680" height="453"{{ loop.first ? '' : ' loading="lazy"' }} alt="">
         </a>
+        {% set caption = child.header.image ? '' : text|bcn_caption %}
+        {% if caption %}<p class="bcn-caption">{{ caption|raw }}</p>{% endif %}
         {% endif %}
     </article>
     {% endfor %}
