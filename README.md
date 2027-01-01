@@ -22,7 +22,7 @@ palette, and a header with a real menu. Named after BCN, the airport its author 
 
 - `blog`: a list of the page's children
 - `item`: a post
-- `note`: a short post without a visible title, see [Notes](#notes)
+- `note`: a short post the list prints whole, see [Notes](#notes)
 - `default`: a plain page
 - `error`: the 404 page
 
@@ -79,8 +79,18 @@ date: 27-12-2026
 In Central Park I stumbled on pickleball courts.
 ```
 
-The blog list prints the whole text and the first photo. The title shows only in the browser tab and in the admin,
-and screen readers announce it on the note's own page.
+The blog list prints the title, the whole text and the first photo.
+
+## Photo captions
+
+Put a `<small>` on the line right under a photo, with no blank line between them:
+
+```markdown
+![A red plane](plane.jpg)
+<small>Brussels, March 2026. Photo: Jane Doe</small>
+```
+
+It shows under the photo in the post, and in the blog list when that photo is the post's picture there.
 
 ## Post authors
 

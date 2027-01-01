@@ -35,9 +35,18 @@ same('', $theme->noteText('<p><img src="a.jpg"><br></p>'), 'a photo and a line b
 same('', $theme->noteText('<figure><img src="a.jpg"></figure>'), 'a figure alone');
 same("<p>One</p>\n<p>Two</p>", $theme->noteText("<p>One</p>\n<p><img src=\"a.jpg\"><img src=\"b.jpg\"></p><p>Two</p>"), 'two photos between paragraphs');
 
+same('<p>Text</p>', $theme->noteText("<p><img src=\"a.jpg\">\n<small>By <a href=\"/x\">A</a></small></p><p>Text</p>"), 'a photo with its caption');
+same('<p>Text <small>aside</small></p>', $theme->noteText('<p>Text <small>aside</small></p>'), 'small print away from a photo stays');
+
+same('By <a href="/x">A</a>', $theme->caption("<p><img src=\"a.jpg\">\n<small>By <a href=\"/x\">A</a></small></p>"), 'the caption of the first photo');
+same('One', $theme->caption('<p><img src="a.jpg"><br><small>One</small></p>'), 'a caption after a line break');
+same('', $theme->caption('<p><img src="a.jpg"></p><p><img src="b.jpg"><small>Two</small></p>'), 'only the second photo has a caption');
+same('', $theme->caption('<p><small>Aside</small></p>'), 'no photo');
+
 $lead = fn(string $html) => $theme->lead($html);
 same('<p>First <a href="/x">one</a> – да</p>', $lead('<h2>Head</h2><p>First <a href="/x">one</a> – да</p><p>Second</p>'), 'the first paragraph, with its link');
 same('<p>Text</p>', $lead('<p><img src="a.jpg"></p><p>Text</p>'), 'a photo before the first paragraph');
+same('<p>Text</p>', $lead('<p><img src="a.jpg"><small>By A</small></p><p>Text</p>'), 'a captioned photo before the first paragraph');
 same('<p>Text</p>', $lead('<div class="md-alert"><p>Note</p></div><blockquote><p>Quote</p></blockquote><p>Text</p>'), 'callouts and quotes are skipped');
 same('<p>Text</p>', $lead('<p><img src="a.jpg"> Text</p>'), 'a photo inside the first paragraph');
 same('<p>One. Two</p>', $lead('<p>One. Two.</p>'), 'the closing full stop goes');

@@ -1,3 +1,12 @@
+# v1.2.0
+## 01/01/2027
+
+1. [](#new)
+    * Photo captions: a `<small>` on the line under a photo shows below it in the post and in the blog list, so a credit stays with its photo
+1. [](#improved)
+    * A note shows its title in the list and on its own page, in the same size as a post. Without one it was unclear what the entry was
+    * The text of a note is the same size as the text of a post. It was larger to make up for the missing title
+
 # v1.1.2
 ## 12/30/2026
 

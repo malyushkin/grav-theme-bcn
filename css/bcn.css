@@ -556,8 +556,6 @@ body:has(.blog-list, .post--prose) { --bcn-max-width: calc(var(--bcn-text-width)
 .blog-list-title a:hover { color: var(--bcn-link); text-decoration: none; }
 .bcn-nowrap { white-space: nowrap; }
 .blog-list-text { font-size: var(--bcn-text-body); line-height: 1.6; text-wrap: pretty; }
-/* A note has no title, so its text carries the entry and is set larger. */
-.blog-list-text--note { margin-top: 0.375rem; font-size: 1.1875rem; line-height: 1.5; }
 .blog-list-text > * { line-height: inherit; }
 .blog-list-text > :last-child { margin-bottom: 0; }
 .blog-list-text:empty { display: none; }
@@ -572,6 +570,10 @@ body:has(.blog-list, .post--prose) { --bcn-max-width: calc(var(--bcn-text-width)
   outline: 1px solid color-mix(in srgb, var(--bcn-fg) 10%, transparent);
   outline-offset: -1px;
 }
+.bcn-caption,
+.post--prose .post-content img ~ small { display: block; margin: 0.5rem 0 0; color: var(--bcn-muted-fg); font-size: 0.875rem; line-height: 1.4; }
+.post--prose .post-content img + br:has(+ small) { display: none; }
+:is(.bcn-caption, img ~ small) a { color: inherit; text-decoration: underline; }
 @media (hover: hover) {
   .blog-list-item:has(.blog-list-photo:hover) :is(.blog-list-title, .blog-list-meta) a { color: var(--bcn-link); }
 }
@@ -586,12 +588,11 @@ body:has(.blog-list, .post--prose) { --bcn-max-width: calc(var(--bcn-text-width)
 
 /* A post continues its list entry: same title weight, one step larger, and
    the text starts on the first screen. */
-.post-header:has(.post-byline) .post-title { margin-bottom: 0.375rem; font-size: clamp(1.625rem, 1.4rem + 1.1vw, 2rem); font-weight: 600; line-height: 1.2; }
+:is(.post-header:has(.post-byline), .note) .post-title { margin-bottom: 0.375rem; font-size: clamp(1.625rem, 1.4rem + 1.1vw, 2rem); font-weight: 600; line-height: 1.2; }
 .post-header .post-title + .post-byline { margin-top: 1rem; }
 .post--prose .post-content h2 { margin: 3rem 0 0.75rem; font-size: 1.5rem; font-weight: 600; line-height: 1.28; }
 .post--prose .post-content h3 { margin: 2rem 0 0.5rem; font-size: 1.1875rem; font-weight: 600; line-height: 1.35; }
 .post--prose .post-content h2 + .day-stats { margin-top: -0.375rem; }
-.note .post-content { font-size: 1.1875rem; line-height: 1.5; }
 .note-date { margin: 1rem 0 0; font-size: 0.875rem; }
 
 .post-nav {
