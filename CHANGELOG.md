@@ -1,3 +1,10 @@
+# v1.2.1
+## 01/01/2027
+
+1. [](#improved)
+    * The AI notice comes right after the text, above the tags. Under the tags it read as a comment on them
+    * The AI notice has no closing full stop, like other interface text
+
 # v1.2.0
 ## 01/01/2027
 
