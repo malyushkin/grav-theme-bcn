@@ -56,5 +56,29 @@ same('<p>Really?</p>', $lead('<p>Really?</p>'), 'a question mark stays');
 same('', $lead('<ul><li>One</li></ul>'), 'no paragraph');
 same('', $lead(''), 'an empty post');
 
+// A blog with a note between two posts, newest first
+$blog = new class {
+    public array $posts = [];
+    public function root() { return false; }
+    public function children() { return new class($this->posts) extends ArrayObject {
+        public function nonModular() { return $this; }
+        public function routable() { return $this; }
+        public function published() { return $this; }
+        public function order($by, $dir) { return $this; }
+    }; }
+};
+foreach (['newer' => 'item', 'note' => 'note', 'older' => 'item'] as $slug => $template) {
+    $blog->posts[] = new class($blog, $slug, $template) {
+        public function __construct(private $blog, private $slug, private $template) {}
+        public function parent() { return $this->blog; }
+        public function slug() { return $this->slug; }
+        public function template() { return $this->template; }
+    };
+}
+$near = fn(int $i) => implode(' ', array_map(fn($p) => $p ? $p->slug() : '-', $theme->neighbours($blog->posts[$i])));
+same('older newer', $near(1), 'a note links to the posts around it');
+same('note -', $near(0), 'a post links to the note before it');
+same('- note', $near(2), 'a post links to the note after it');
+
 echo $failures ? "$failures failed\n" : "OK\n";
 exit($failures ? 1 : 0);

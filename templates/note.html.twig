@@ -1,17 +1,2 @@
-{% extends 'base.html.twig' %}
-
-{% block content %}
-{% set lang = grav.language.getLanguage()|default('en') %}
-<article class="post post--prose note">
-    <header class="post-header">
-        <a class="post-backlink" href="{{ base_url_relative }}{{ theme_var('blog_page', '/blog') }}">&larr; {{ 'THEME_BCN.BLOG.ALL_POSTS'|t }}</a>
-        <h1 class="post-title">{{ page.title|bcn_title }}</h1>
-    </header>
-    {% include 'partials/translation-note.html.twig' %}
-    <div class="post-content">
-        {{ page.content|external_links|raw }}
-    </div>
-    <p class="post-date note-date"><time datetime="{{ page.date|date('c') }}">{{ page.date|bcn_date(lang) }}</time></p>
-    {% include 'partials/ai-notice.html.twig' %}
-</article>
-{% endblock %}
+{# The same page as any post: only the blog list treats a note differently #}
+{% extends 'item.html.twig' %}
