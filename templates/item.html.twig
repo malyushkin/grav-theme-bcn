@@ -1,11 +1,13 @@
 {% extends 'base.html.twig' %}
 
+{# The one page for every post. A template with other content extends this
+   file and fills post_text, so it cannot lose the author or the links. #}
 {% block content %}
-<article class="post post--prose">
+<article class="{% block post_class %}post post--prose{% endblock %}">
     {% include 'partials/post-header.html.twig' %}
     {% include 'partials/translation-note.html.twig' %}
     <div class="post-content">
-        {{ page.content|external_links|raw }}
+        {% block post_text %}{{ page.content|external_links|raw }}{% endblock %}
     </div>
     {% include 'partials/ai-notice.html.twig' %}
     {% include 'partials/taxonomies.html.twig' %}

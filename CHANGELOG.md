@@ -1,3 +1,12 @@
+# v1.2.2
+## 01/01/2027
+
+1. [](#bugfix)
+    * A note opens as the same page as any post, with the author, tags and the links to the earlier and the later post. It had its own shorter template
+    * The links between posts no longer skip notes
+1. [](#improved)
+    * A template from a plugin can extend `item.html.twig` and fill its `post_text` block, so it cannot lose the end of a post
+
 # v1.2.1
 ## 01/01/2027
 

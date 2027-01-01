@@ -174,9 +174,8 @@ class Bcn extends Theme
     }
 
     /**
-     * The posts published before and after this one. Notes are left out: the
-     * list already prints them whole. A page at the top level is not in a
-     * blog, its siblings are the menu.
+     * The posts published before and after this one. A page at the top level
+     * is not in a blog, its siblings are the menu.
      */
     public function neighbours($page): array
     {
@@ -188,9 +187,7 @@ class Bcn extends Theme
         $posts = [];
         $siblings = $parent->children()->nonModular()->routable()->published();
         foreach ($siblings->order('date', 'desc') as $post) {
-            if ($post->template() !== 'note') {
-                $posts[] = $post;
-            }
+            $posts[] = $post;
         }
         $i = array_search($page->slug(), array_map(fn($p) => $p->slug(), $posts), true);
 

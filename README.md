@@ -79,7 +79,7 @@ date: 27-12-2026
 In Central Park I stumbled on pickleball courts.
 ```
 
-The blog list prints the title, the whole text and the first photo.
+The blog list prints the title, the whole text and the first photo. The page itself is the same as for any other post.
 
 ## Photo captions
 
